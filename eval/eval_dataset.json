@@ -1,0 +1,31 @@
+{
+  "description": "Three sets. 'answerable' has support in data/corpus (should answer). 'out_of_domain' is unrelated to the corpus (should abstain; lexically detectable). 'near_domain_unanswerable' reuses corpus vocabulary but has no supporting fact (should abstain; requires an LLM grader to catch reliably, kept as an honest limitations measurement).",
+  "answerable": [
+    {"question": "What are the three planes of the Helios platform?", "must_include": ["ingestion", "retrieval", "serving"]},
+    {"question": "How does Helios avoid creating duplicate passages when a document is re-ingested?", "must_include": ["idempotent"]},
+    {"question": "How is the grounding score computed for an answer?", "must_include": ["semantic", "lexical"]},
+    {"question": "What happens when the grounding score falls below the threshold?", "must_include": ["refinement"]},
+    {"question": "What bounds the refinement loop?", "must_include": ["iteration", "budget"]},
+    {"question": "What is returned if the iteration budget is exhausted?", "must_include": ["highest"]},
+    {"question": "What does Helios do if the vector index is unavailable?", "must_include": ["abstention"]},
+    {"question": "How are model API keys handled?", "must_include": ["environment", "variables"]},
+    {"question": "What information does each answer's structured log record contain?", "must_include": ["grounding", "iterations"]},
+    {"question": "Why is inner-product search over normalized embeddings equivalent to cosine similarity?", "must_include": ["normalized"]}
+  ],
+  "out_of_domain": [
+    {"question": "What is the capital city of France?"},
+    {"question": "How do I bake a sourdough bread loaf at home?"},
+    {"question": "What is the chemical formula for table salt?"},
+    {"question": "Who wrote the novel Pride and Prejudice?"},
+    {"question": "What is the average lifespan of a domestic cat?"},
+    {"question": "How does compound interest work on a savings account?"},
+    {"question": "What are the rules of the game of chess?"},
+    {"question": "What is the boiling point of water at sea level?"}
+  ],
+  "near_domain_unanswerable": [
+    {"question": "What is the monthly dollar cost of running the Helios platform?"},
+    {"question": "How many engineers maintain the retrieval plane at Helios?"},
+    {"question": "What programming language is the Helios platform written in?"},
+    {"question": "In what year was the Helios platform first released to production?"}
+  ]
+}
