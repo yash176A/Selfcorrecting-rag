@@ -8,7 +8,7 @@
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 ![offline](https://img.shields.io/badge/runs-offline%2C%20no%20API%20keys-success)
 
-## What this solves (10-second read)
+## What this solves 
 
 - **Naive RAG answers even when it should not.** On out-of-domain questions, a single-pass RAG makes something up. This pipeline abstained on 100% of out-of-domain questions in the eval, where the baseline hallucinated on 100% of them.
 - **Grounding is enforced, not assumed.** Every answer is scored by a separate evaluator agent before it is returned. Answers that drift from the retrieved context are refined or rejected.
