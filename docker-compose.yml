@@ -1,0 +1,32 @@
+# Local infra for running the pipeline against a persistent vector service and a
+# metadata store. The offline default needs none of this; it is provided for the
+# production path (OpenAI backend + external stores) described in the README.
+services:
+  app:
+    build: .
+    environment:
+      SCRAG_LLM_BACKEND: ${SCRAG_LLM_BACKEND:-offline}
+      SCRAG_EMBED_BACKEND: ${SCRAG_EMBED_BACKEND:-offline}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - redis
+      - postgres
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: scrag
+      POSTGRES_PASSWORD: scrag
+      POSTGRES_DB: scrag
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
